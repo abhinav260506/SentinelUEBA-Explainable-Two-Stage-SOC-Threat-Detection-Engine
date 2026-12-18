@@ -23,6 +23,8 @@ An enterprise-grade, two-stage machine learning system designed to detect cybers
 
 ## 📐 System Architecture
 
+![SentinelUEBA Architecture](sentinelueba_architecture.svg)
+
 ```
                           [ Incoming Raw Access Log Event ]
                                           │
