@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" font-family="Inter, Segoe UI, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1c"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#09111e"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="stage1Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="stage2Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f1635"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="840" fill="url(#bgGrad)"/>
+  <!-- Subtle grid -->
+  <g stroke="#1e293b" stroke-width="0.6" opacity="0.45">
+    <path d="M 0 120 H 1200 M 0 240 H 1200 M 0 360 H 1200 M 0 480 H 1200 M 0 600 H 1200 M 0 720 H 1200"/>
+    <path d="M 150 0 V 840 M 300 0 V 840 M 450 0 V 840 M 600 0 V 840 M 750 0 V 840 M 900 0 V 840 M 1050 0 V 840"/>
+  </g>
+
+  <!-- Title Header -->
+  <text x="60" y="54" font-size="28" font-weight="800" fill="url(#headerGrad)" letter-spacing="0.5">SentinelUEBA</text>
+  <text x="275" y="54" font-size="18" font-weight="500" fill="#cbd5e1">Explainable Two-Stage SOC Threat Detection Engine</text>
+  <text x="60" y="80" font-size="13" fill="#94a3b8">Unsupervised Behavioral Baselines (Isolation Forest + PyTorch LSTM Autoencoder) &amp; Supervised XGBoost Threat Classification</text>
+
+  <!-- Top KPI Strip -->
+  <g transform="translate(60, 100)">
+    <rect width="255" height="62" rx="10" fill="#111c33" stroke="#1e3a5f" stroke-width="1.2"/>
+    <text x="18" y="25" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="0.8">END-TO-END ACCURACY</text>
+    <text x="18" y="49" font-size="22" font-weight="800" fill="#34d399">95.36%</text>
+    <text x="115" y="49" font-size="11" fill="#64748b">4,481 test logs</text>
+
+    <rect x="275" width="255" height="62" rx="10" fill="#111c33" stroke="#1e3a5f" stroke-width="1.2"/>
+    <text x="293" y="25" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="0.8">STAGE-1 ROC-AUC</text>
+    <text x="293" y="49" font-size="22" font-weight="800" fill="#38bdf8">0.9734</text>
+    <text x="385" y="49" font-size="11" fill="#64748b">PR-AUC: 0.7266</text>
+
+    <rect x="550" width="255" height="62" rx="10" fill="#111c33" stroke="#1e3a5f" stroke-width="1.2"/>
+    <text x="568" y="25" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="0.8">FALSE POSITIVE RATE</text>
+    <text x="568" y="49" font-size="22" font-weight="800" fill="#fbbf24">2.45%</text>
+    <text x="652" y="49" font-size="11" fill="#64748b">Threshold T = 32.0</text>
+
+    <rect x="825" width="255" height="62" rx="10" fill="#111c33" stroke="#1e3a5f" stroke-width="1.2"/>
+    <text x="843" y="25" font-size="11" font-weight="600" fill="#94a3b8" letter-spacing="0.8">ENTITY LEAKAGE</text>
+    <text x="843" y="49" font-size="22" font-weight="800" fill="#a78bfa">0 Overlap</text>
+    <text x="955" y="49" font-size="11" fill="#64748b">115 / 24 / 26 split</text>
+  </g>
+
+  <!-- Step 1: Raw Access Log Input -->
+  <g transform="translate(60, 195)">
+    <rect width="310" height="145" rx="12" fill="#131c2e" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="310" height="32" rx="12" fill="#0c4a6e" opacity="0.7"/>
+    <text x="16" y="21" font-size="13" font-weight="700" fill="#e0f2fe">1. INCOMING TELEMETRY EVENT</text>
+    <text x="16" y="54" font-size="12" fill="#cbd5e1">• Entities: Users, Service Accts, Edge</text>
+    <text x="16" y="75" font-size="12" fill="#cbd5e1">• Network: Source IP, Geo (Lat / Lon)</text>
+    <text x="16" y="96" font-size="12" fill="#cbd5e1">• Session: Auth Method, Duration, Cmds</text>
+    <text x="16" y="117" font-size="12" fill="#cbd5e1">• Device: OS, MAC, Protocol, Agent</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="370" y1="267" x2="430" y2="267" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Step 2: Feature Engineering -->
+  <g transform="translate(438, 195)">
+    <rect width="320" height="145" rx="12" fill="#131c2e" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="320" height="32" rx="12" fill="#0c4a6e" opacity="0.7"/>
+    <text x="16" y="21" font-size="13" font-weight="700" fill="#e0f2fe">2. CAUSAL FEATURE EXTRACTOR</text>
+    <text x="16" y="55" font-size="20" font-weight="800" fill="#38bdf8">45 Causal Features</text>
+    <text x="16" y="78" font-size="12" fill="#cbd5e1">• Rolling entity behavioral baselines</text>
+    <text x="16" y="99" font-size="12" fill="#cbd5e1">• Haversine geo-velocity (km/h)</text>
+    <text x="16" y="120" font-size="12" fill="#cbd5e1">• Zero future-window / label leakage</text>
+  </g>
+
+  <!-- Arrow 2 -> Stage 1 -->
+  <line x1="758" y1="267" x2="818" y2="267" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Step 3: Stage 1 Unsupervised Anomaly Detection -->
+  <g transform="translate(826, 195)">
+    <rect width="314" height="235" rx="12" fill="url(#stage1Grad)" stroke="#38bdf8" stroke-width="1.8"/>
+    <rect width="314" height="34" rx="12" fill="#0369a1" opacity="0.8"/>
+    <text x="16" y="22" font-size="13" font-weight="700" fill="#f0f9ff">3. STAGE 1: ANOMALY DETECTION</text>
+    <text x="16" y="56" font-size="12" font-weight="600" fill="#38bdf8">Unsupervised Ensemble</text>
+    <text x="16" y="80" font-size="12" fill="#e2e8f0">• Isolation Forest (100 Trees)</text>
+    <text x="16" y="102" font-size="12" fill="#e2e8f0">• PyTorch LSTM Autoencoder (45 → 32)</text>
+    <text x="16" y="124" font-size="12" fill="#e2e8f0">• Mahalanobis &amp; L2 Distance Engine</text>
+    <text x="16" y="146" font-size="12" fill="#e2e8f0">• Continuous Geo-Velocity Scaling</text>
+    <text x="16" y="168" font-size="12" fill="#e2e8f0">• Peer-Group Cold-Start Profiler</text>
+    <rect x="16" y="186" width="282" height="34" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="157" y="207" text-anchor="middle" font-size="12" font-weight="700" fill="#7dd3fc">Calibrated Risk Score (0 – 100)</text>
+  </g>
+
+  <!-- Arrow Stage 1 -> Decision Gate -->
+  <path d="M 983 430 V 475 H 600 V 498" fill="none" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+  <!-- Decision Gate -->
+  <g transform="translate(465, 505)">
+    <rect width="270" height="58" rx="29" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <text x="135" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#fde68a">RISK SCORE &lt; 32.0 ?</text>
+    <text x="135" y="45" text-anchor="middle" font-size="11" fill="#94a3b8">Calibrated Threshold T = 32.0</text>
+  </g>
+
+  <!-- Gate YES -> Normal -->
+  <path d="M 465 534 H 345" fill="none" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <text x="405" y="524" text-anchor="middle" font-size="11" font-weight="700" fill="#34d399">YES (&lt; 32.0)</text>
+
+  <g transform="translate(60, 495)">
+    <rect width="277" height="82" rx="12" fill="#062e24" stroke="#34d399" stroke-width="1.6"/>
+    <text x="138" y="30" text-anchor="middle" font-size="14" font-weight="800" fill="#34d399">NORMAL BASELINE</text>
+    <text x="138" y="50" text-anchor="middle" font-size="12" fill="#a7f3d0">Risk Score: 0.0 – 31.9 / 100</text>
+    <text x="138" y="68" text-anchor="middle" font-size="11" fill="#6ee7b7">97.49% F1-Score (4,122 events)</text>
+  </g>
+
+  <!-- Gate NO -> Stage 2 -->
+  <path d="M 735 534 H 820" fill="none" stroke="#f87171" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+  <text x="777" y="524" text-anchor="middle" font-size="11" font-weight="700" fill="#f87171">NO (≥ 32)</text>
+
+  <!-- Step 4: Stage 2 Supervised Threat Classification -->
+  <g transform="translate(826, 480)">
+    <rect width="314" height="150" rx="12" fill="url(#stage2Grad)" stroke="#a78bfa" stroke-width="1.8"/>
+    <rect width="314" height="34" rx="12" fill="#5b21b6" opacity="0.8"/>
+    <text x="16" y="22" font-size="13" font-weight="700" fill="#f5f3ff">4. STAGE 2: THREAT CLASSIFIER</text>
+    <text x="16" y="56" font-size="12" font-weight="600" fill="#c4b5fd">XGBoost (150 Trees, Softprob)</text>
+    <text x="16" y="78" font-size="11.5" fill="#e2e8f0">• Lateral Movement (94.58% F1)</text>
+    <text x="16" y="97" font-size="11.5" fill="#e2e8f0">• Brute Force (90.24% F1)</text>
+    <text x="16" y="116" font-size="11.5" fill="#e2e8f0">• Credential Stuffing (88.07% F1)</text>
+    <text x="16" y="135" font-size="11.5" fill="#cbd5e1">• Device Spoof / Drift / Exfil / Travel</text>
+  </g>
+
+  <!-- Arrow Stage 2 -> Dashboard -->
+  <path d="M 983 630 V 665 H 600 V 682" fill="none" stroke="#a78bfa" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+
+  <!-- Step 5: XAI & SOC Analyst Dashboard -->
+  <g transform="translate(60, 690)">
+    <rect width="1080" height="110" rx="12" fill="#131c2e" stroke="#34d399" stroke-width="1.6"/>
+    <rect width="1080" height="32" rx="12" fill="#065f46" opacity="0.7"/>
+    <text x="20" y="21" font-size="13" font-weight="700" fill="#ecfdf5">5. EXPLAINABLE AI (XAI) &amp; SOC ANALYST OPERATIONS CENTER (http://localhost:5000)</text>
+
+    <text x="24" y="58" font-size="13" font-weight="700" fill="#34d399">Event Evaluator &amp; Alert Queue</text>
+    <text x="24" y="79" font-size="12" fill="#cbd5e1">Real-time REST API triage &amp; analyst feedback loop</text>
+
+    <line x1="375" y1="42" x2="375" y2="96" stroke="#1e293b" stroke-width="1.5"/>
+
+    <text x="400" y="58" font-size="13" font-weight="700" fill="#38bdf8">XAI Root-Cause Attribution</text>
+    <text x="400" y="79" font-size="12" fill="#cbd5e1">Plain-language reasons &amp; % feature weights</text>
+
+    <line x1="740" y1="42" x2="740" y2="96" stroke="#1e293b" stroke-width="1.5"/>
+
+    <text x="765" y="58" font-size="13" font-weight="700" fill="#a78bfa">Entity Profiler &amp; Drift Tuning</text>
+    <text x="765" y="79" font-size="12" fill="#cbd5e1">SHA256-verified frozen models in models/</text>
+  </g>
+</svg>
